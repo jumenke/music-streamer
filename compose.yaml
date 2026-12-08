@@ -1,0 +1,37 @@
+# Music Streamer with Docker Compose (Linux, Docker Compose 2.24 or newer)
+#
+#   docker compose up -d --build
+#   docker compose logs -f
+#
+# Settings come from the standard configuration config.env; a file called .env next to it overrides them.
+# Docker Compose hands both to the container as environment variables (PORT=…, TITLE=…), the image reads them.
+
+services:
+  music-streamer:
+    build: .
+    image: music-streamer:local
+    container_name: music-streamer
+    restart: unless-stopped
+    # Host network: needed so speaker discovery (mDNS, UDP 5353) works and the speakers reach the
+    # server directly. Only works on Linux (not with Docker Desktop for Windows/macOS).
+    network_mode: host
+    init: true
+    env_file:
+      - path: config.env   # standard configuration
+      - path: .env         # personal overrides, optional and not in git
+        required: false
+    environment:
+      MS_DATA_DIR: /data   # fixed: data volume inside the container
+    volumes:
+      - music-streamer-data:/data
+    # Hardening: only /data is writable, no extra privileges
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  music-streamer-data:

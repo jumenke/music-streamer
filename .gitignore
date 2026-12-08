@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+# personal settings and passwords (the standard configuration is config.env)
+.env
+# local test data (python -m music_streamer --data-dir ../data)
+data/
+.ruff_cache/
+.pytest_cache/
+# pip install .
+build/
+dist/
+*.egg-info/
+# editors
+*.swp
+.*.swp
+*~

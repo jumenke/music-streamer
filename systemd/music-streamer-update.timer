@@ -1,0 +1,10 @@
+[Unit]
+Description=Music Streamer – daily yt-dlp update (YouTube changes all the time)
+
+[Timer]
+OnCalendar=*-*-* 04:40
+RandomizedDelaySec=45min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

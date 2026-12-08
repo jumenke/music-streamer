@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" data-version="{{VERSION}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172042">
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v={{VERSION}}">
+  <script type="application/json" id="texts">{{TEXTS}}</script>
+  <script src="/static/app.js?v={{VERSION}}" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6.2v11.6a.8.8 0 0 0 1.2.7l8.6-5.8a.8.8 0 0 0 0-1.4L6.2 5.5A.8.8 0 0 0 5 6.2Z"/><rect x="16.5" y="5.5" width="2.6" height="13" rx="1"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 6.2v11.6a.8.8 0 0 1-1.2.7l-8.6-5.8a.8.8 0 0 1 0-1.4l8.6-5.8a.8.8 0 0 1 1.2.7Z"/><rect x="4.9" y="5.5" width="2.6" height="13" rx="1"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="6.8" r="1.3"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13.5" width="5" height="7.5" rx="2"/><rect x="16" y="13.5" width="5" height="7.5" rx="2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.5 12 8.5l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2.9 4.3 2.6l2.4 4.8C14.3 16.1 15.5 17 17.5 17H20M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4c.8-.9 1.8-1.4 3.2-1.4H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 4.5 21 7l-3 2.5M18 14.5l3 2.5-3 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19m0 0-2.8-2.5M19 6l-2.8 2.5M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5m0 0 2.8 2.5M5 18l2.8-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></g><rect x="5.5" y="5.5" width="2" height="2"/><rect x="16.5" y="5.5" width="2" height="2"/><rect x="5.5" y="16.5" width="2" height="2"/><rect x="14" y="14" width="3" height="3" rx=".6"/><rect x="18" y="18" width="3" height="3" rx=".6"/><rect x="18" y="14" width="3" height="3" rx=".6"/><rect x="14" y="18" width="3" height="3" rx=".6"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <h1 class="brand" id="brand">{{TITLE}}</h1>
+      <div class="people" id="people" data-t-aria-label="ui.online"></div>
+      <button class="invite" id="btn-invite" type="button" aria-haspopup="dialog" data-t-aria-label="ui.invite.label">
+        <svg aria-hidden="true"><use href="#i-qr"/></svg><span class="invite-text" data-t="ui.invite.button">Invite</span>
+      </button>
+      <button class="me" id="me-button" type="button" data-t-aria-label="ui.me.label">
+        <span class="me-dot" id="me-dot"></span><span id="me-name">…</span>
+      </button>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <main class="layout">
+      <section class="stage" aria-labelledby="now-heading">
+        <h2 class="visually-hidden" id="now-heading" data-t="ui.now.heading">Now playing</h2>
+        <article class="now" id="now" tabindex="0" data-t-aria-label="ui.now.label">
+          <div class="now-cover"><img id="now-cover" alt="" hidden><div class="now-cover-empty" id="now-cover-empty"></div></div>
+          <div class="now-text">
+            <p class="now-title" id="now-title" data-t="ui.now.nothing">Nothing is playing</p>
+            <div class="band band--big band--empty" id="now-band"><span class="band-under"></span><span class="band-fill"><span class="band-label"></span></span></div>
+            <p class="now-artist" id="now-artist" data-t="ui.now.nothing_hint">Request a song</p>
+          </div>
+        </article>
+
+        <div class="progress">
+          <span class="time" id="time-now">0:00</span>
+          <input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" data-t-aria-label="ui.seek" disabled>
+          <span class="time" id="time-total">0:00</span>
+        </div>
+        <p class="status-line" id="status-line" aria-live="polite"></p>
+
+        <div class="transport">
+          <button class="round" id="btn-prev" type="button" data-t-aria-label="ui.prev"><svg><use href="#i-prev"/></svg></button>
+          <button class="round round--main" id="btn-play" type="button" data-t-aria-label="ui.play"><svg><use href="#i-play" id="play-icon"/></svg></button>
+          <button class="round" id="btn-next" type="button" data-t-aria-label="ui.next"><svg><use href="#i-next"/></svg></button>
+        </div>
+
+        <div class="outputs">
+          <button class="chip chip--output" id="btn-output" type="button" aria-haspopup="dialog">
+            <svg><use href="#i-speaker" id="output-icon"/></svg>
+            <span class="chip-text"><span class="chip-label" data-t="ui.output.playing_on">Playing on</span><span id="output-name" data-t="ui.output.browser">Browser only</span></span>
+          </button>
+          <button class="chip chip--listen" id="btn-listen" type="button" aria-pressed="false">
+            <svg><use href="#i-headphones"/></svg><span data-t="ui.listen">Listen along</span>
+          </button>
+        </div>
+        <label class="volume" id="volume-row" hidden>
+          <svg aria-hidden="true"><use href="#i-volume"/></svg>
+          <span class="visually-hidden" data-t="ui.volume">Speaker volume</span>
+          <input id="volume" type="range" min="0" max="100" step="1" value="40">
+          <span class="volume-value" id="volume-value">40 %</span>
+        </label>
+
+      </section>
+
+      <section class="lists" aria-labelledby="queue-heading">
+        <form class="adder" id="add-form" autocomplete="off">
+          <label class="adder-label" for="add-input" data-t="ui.add.label">Request a song</label>
+          <p class="adder-hint" id="add-hint" data-t="ui.add.hint">Paste a link or search</p>
+          <div class="adder-row">
+            <input id="add-input" type="text" aria-describedby="add-hint" enterkeyhint="go" spellcheck="false"
+                   placeholder="" data-t-placeholder="ui.add.placeholder">
+            <button class="btn btn--primary" id="add-submit" type="submit" data-t="ui.add.submit">Add</button>
+          </div>
+          <div class="adder-options">
+            <label class="toggle"><input type="checkbox" id="add-next"><span data-t="ui.add.next">Play next</span></label>
+          </div>
+          <div class="results" id="results" hidden></div>
+        </form>
+        <div class="list-head">
+          <h2 id="queue-heading"><span data-t="ui.queue.heading">Up next</span> <span class="count" id="queue-count"></span></h2>
+          <div class="list-tools">
+            <button class="tool" id="btn-shuffle" type="button"><svg><use href="#i-shuffle"/></svg><span data-t="ui.queue.shuffle">Shuffle</span></button>
+            <button class="tool" id="btn-repeat" type="button" aria-pressed="false"><svg><use href="#i-repeat"/></svg><span data-t="ui.queue.repeat">Repeat</span></button>
+            <button class="tool tool--danger" id="btn-clear" type="button"><span data-t="ui.queue.clear">Clear</span></button>
+          </div>
+        </div>
+        <ol class="queue" id="queue"></ol>
+        <p class="empty" id="queue-empty" data-t="ui.queue.empty">The playlist is empty.</p>
+        <p class="queue-hint" id="queue-hint" hidden data-t="ui.queue.hint">Drag to reorder.</p>
+
+        <details class="history" id="history-box">
+          <summary><span data-t="ui.history.heading">Played</span> <span class="count" id="history-count"></span></summary>
+          <ol class="history-list" id="history"></ol>
+          <button class="tool tool--danger" id="btn-clear-history" type="button"><span data-t="ui.history.clear">Clear history</span></button>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="langs" role="group" data-t-aria-label="ui.language">
+        <button class="lang" type="button" data-lang="de" lang="de">Deutsch</button>
+        <button class="lang" type="button" data-lang="en" lang="en">English</button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="sheet" id="name-dialog" aria-labelledby="name-title">
+    <form method="dialog" id="name-form" class="sheet-body">
+      <div class="langs langs--sheet" role="group" data-t-aria-label="ui.language">
+        <button class="lang" type="button" data-lang="de" lang="de">Deutsch</button>
+        <button class="lang" type="button" data-lang="en" lang="en">English</button>
+      </div>
+      <h2 id="name-title" data-t="ui.name.title">What’s your name?</h2>
+      <p class="sheet-text" data-t="ui.name.text">Your name appears on your requests.</p>
+      <input id="name-input" type="text" maxlength="32" autocomplete="nickname" required placeholder="" data-t-placeholder="ui.name.placeholder">
+      <div class="band band--preview" id="name-preview" aria-hidden="true"><span class="band-under"></span><span class="band-fill"><span class="band-label"></span></span></div>
+      <button class="btn btn--primary btn--wide" id="name-save" type="submit" data-t="ui.name.save">Let’s go</button>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="output-dialog" aria-labelledby="output-title">
+    <div class="sheet-body">
+      <h2 id="output-title" data-t="ui.output.title">Where should the music play?</h2>
+      <ul class="speakers" id="speaker-list"></ul>
+      <p class="sheet-text" id="speaker-hint"></p>
+      <button class="btn btn--ghost btn--wide" id="output-close" type="button" data-t="ui.close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="item-dialog" aria-labelledby="item-title">
+    <div class="sheet-body">
+      <h2 class="item-title" id="item-title"></h2>
+      <p class="sheet-text" id="item-meta"></p>
+      <div class="actions" id="item-actions"></div>
+      <button class="btn btn--ghost btn--wide" id="item-close" type="button" data-t="ui.close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="invite-dialog" aria-labelledby="invite-title">
+    <div class="sheet-body invite-body">
+      <h2 id="invite-title" data-t="ui.invite.title">Join with a QR code</h2>
+      <p class="sheet-text" data-t="ui.invite.text">Scan it with a phone camera.</p>
+      <div class="invite-code"><img id="invite-qr" width="240" height="240" alt="" data-t-alt="ui.invite.alt"></div>
+      <p class="invite-url" id="invite-url"></p>
+      <button class="btn btn--primary btn--wide" id="invite-copy" type="button" data-t="ui.invite.copy">Copy link</button>
+      <button class="btn btn--ghost btn--wide" id="invite-close" type="button" data-t="ui.close">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <audio id="audio" preload="auto"></audio>
+</body>
+</html>

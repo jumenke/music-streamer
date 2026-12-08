@@ -1,0 +1,49 @@
+[Unit]
+Description=Music Streamer – LAN jukebox for YouTube and SoundCloud
+Documentation=file:///opt/music-streamer/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=musicstreamer
+Group=musicstreamer
+# The Music Streamer reads its settings from this file itself (names without MS_, older MS_ names work too)
+Environment=MS_CONFIG=/etc/music-streamer/config.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/opt/music-streamer/bin:/opt/music-streamer/venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/var/lib/music-streamer
+Environment=DENO_DIR=/var/lib/music-streamer/deno
+Environment=XDG_CACHE_HOME=/var/lib/music-streamer/.cache
+WorkingDirectory=/opt/music-streamer/app
+ExecStart=/opt/music-streamer/venv/bin/python -m music_streamer
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+# Port 88 is below 1024: the service gets only this one privilege, not root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+
+# Data (cache, playlist) lives in /var/lib/music-streamer, everything else is read-only
+StateDirectory=music-streamer
+StateDirectoryMode=0750
+UMask=0027
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

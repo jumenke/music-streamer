@@ -1,0 +1,37 @@
+# Installation as a program for a direct start (without Docker and systemd):
+#
+#   pipx install .          or   uv tool install .   or in a venv:  pip install .
+#   music-streamer --help
+#
+# The service (install.sh) and Docker do not need this package.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-streamer"
+description = "LAN jukebox for YouTube and SoundCloud links: playback in the browser or on Chromecast speakers"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dynamic = ["version", "dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/jumenke/music-streamer"
+Issues = "https://github.com/jumenke/music-streamer/issues"
+Changelog = "https://github.com/jumenke/music-streamer/blob/main/CHANGELOG.md"
+
+[project.scripts]
+music-streamer = "music_streamer.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "music_streamer.__version__" }
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["app"]
+
+[tool.setuptools.package-data]
+music_streamer = ["web/*", "web/fonts/*", "lang/*.json"]
